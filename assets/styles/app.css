@@ -1,0 +1,7 @@
+.sort {
+    color: var(--bs-gray-500);
+
+    &.active {
+        color: var(--bs-text-primary)
+    }
+}

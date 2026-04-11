@@ -84,3 +84,18 @@ services:
     App\Antolin\Cache:
         bind:
             $cache: '@cache.antolin.psr16'
+
+    # MONOLOG
+    SchulIT\CommonBundle\Monolog\DatabaseHandler:
+        arguments:
+            $connection: '@doctrine.dbal.logger_connection'
+        calls:
+            -   setFormatter: [ '@SchulIT\CommonBundle\Monolog\LineFormatter' ]
+
+    SchulIT\CommonBundle\Monolog\UsernameProcessor:
+        tags:
+            - { name: monolog.processor }
+    SchulIT\CommonBundle\Monolog\LineFormatter: ~
+    SchulIT\CommonBundle\Monolog\RequestProcessor:
+        tags:
+            - { name: monolog.processor }
