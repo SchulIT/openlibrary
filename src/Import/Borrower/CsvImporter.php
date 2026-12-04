@@ -3,6 +3,7 @@
 namespace App\Import\Borrower;
 
 use App\Entity\Borrower;
+use App\Entity\BorrowerType;
 use App\Repository\BorrowerRepositoryInterface;
 use App\Repository\CheckoutRepositoryInterface;
 use App\Utils\ArrayUtils;
@@ -87,6 +88,14 @@ readonly class CsvImporter {
 
         foreach($toUpdate as $borrower) {
             $this->borrowerRepository->persist($borrower);
+        }
+
+        /** @var Borrower $borrower */
+        foreach($toRemove as $borrower) {
+            if($borrower->getType() === BorrowerType::Student) {
+                $borrower->setGrade('gelöscht');
+                $this->borrowerRepository->persist($borrower);
+            }
         }
 
         if($request->removeOld === true) {
