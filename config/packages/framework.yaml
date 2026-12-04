@@ -18,6 +18,8 @@ framework:
             headers:
                 'User-Agent': "%env(APP_NAME)%/%version%"
 
+    default_locale: de
+
 when@test:
     framework:
         test: true
