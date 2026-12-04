@@ -90,9 +90,7 @@
                     {% for borrower in borrowers %}
                         <tr>
                             <td class="align-middle">
-                                <span class="badge text-bg-primary" title="{{ borrower.type.name }}">
-                                    {{ borrower.type.name|first|upper }}
-                                </span>
+                                {% include "_includes/borrower_type.html.twig" with { type: borrower.type } only %}
                             </td>
                             <td class="align-middle">
                                 {{ borrower.barcodeId }}

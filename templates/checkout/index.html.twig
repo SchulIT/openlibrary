@@ -139,7 +139,15 @@
                             </td>
                             <td class="align-middle">
                                 {% if checkout.borrower is not null %}
-                                    <a href="{{ path('show_borrower', { uuid: checkout.borrower.uuid}) }}">{{ checkout.borrower }}</a>
+                                    {% include "_includes/borrower_type.html.twig" with { type: checkout.borrower.type } only %}
+
+                                    <a href="{{ path('show_borrower', { uuid: checkout.borrower.uuid}) }}">
+                                        {{ checkout.borrower.lastname }}, {{ checkout.borrower.firstname }}
+
+                                        {% if checkout.borrower.grade is not empty %}
+                                            ({{ checkout.borrower.grade }})
+                                        {% endif %}
+                                    </a>
                                 {% else %}
                                     <span class="badge text-bg-warning">{{ 'checkouts.borrower_removed'|trans }}</span>
                                 {% endif %}
