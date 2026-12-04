@@ -10,7 +10,6 @@ doctrine:
                 default_table_options:
                     charset: utf8mb4
                     collate: utf8mb4_unicode_ci
-                schema_filter: ~^(?!(sessions))~
             logger:
                 url: '%env(resolve:DATABASE_URL)%'
                 server_version: '%env(resolve:DATABASE_SERVER_VERSION)%'
