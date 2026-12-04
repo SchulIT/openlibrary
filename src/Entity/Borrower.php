@@ -6,6 +6,8 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Override;
+use SortDirection;
 use Stringable;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Uid\Uuid;
@@ -51,7 +53,7 @@ class Borrower implements Stringable {
      * @var Collection<Checkout>
      */
     #[ORM\OneToMany(targetEntity: Checkout::class, mappedBy: 'borrower')]
-    #[ORM\OrderBy(['createdAt' => 'DESC'])]
+    #[ORM\OrderBy(['createdAt' => SortDirection::Descending])]
     private Collection $checkouts;
 
     public function __construct() {

@@ -3,6 +3,7 @@
 namespace App\Dashboard;
 
 use App\Repository\CheckoutRepositoryInterface;
+use Override;
 use Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface;
 
 readonly class ActiveCheckoutsStatisticGenerator implements StatisticGeneratorInterface {

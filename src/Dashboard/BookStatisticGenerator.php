@@ -4,6 +4,7 @@ namespace App\Dashboard;
 
 use App\Repository\BookRepositoryInterface;
 use App\Repository\CheckoutRepositoryInterface;
+use Override;
 use Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface;
 
 readonly class BookStatisticGenerator implements StatisticGeneratorInterface {

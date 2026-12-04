@@ -3,7 +3,7 @@
 namespace App\Dashboard;
 
 use App\Repository\CheckoutRepositoryInterface;
-use DateTime;
+use DateTimeImmutable;
 use Override;
 use Symfony\Component\Clock\ClockInterface;
 use Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface;
@@ -26,7 +26,7 @@ readonly class OverdueCheckoutsGenerator implements StatisticGeneratorInterface 
 
         return new Statistic(
             'dashboard.statistic.overdue_checkouts',
-            $this->checkoutRepository->countOverdue(DateTime::createFromImmutable($this->clock->now()))
+            $this->checkoutRepository->countOverdue($this->clock->now())
         );
     }
 

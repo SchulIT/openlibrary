@@ -3,6 +3,7 @@
 namespace App\Entity;
 
 use DateTime;
+use DateTimeImmutable;
 use DateTimeInterface;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
@@ -23,16 +24,16 @@ class Checkout {
     #[ORM\JoinColumn(onDelete: 'SET NULL')]
     private ?Borrower $borrower = null;
 
-    #[ORM\Column(type: Types::DATETIME_MUTABLE)]
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
     #[Assert\NotNull]
-    private ?DateTime $start;
+    private ?DateTimeImmutable $start;
 
-    #[ORM\Column(type: Types::DATETIME_MUTABLE)]
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
     #[Assert\NotNull]
-    private ?DateTime $expectedEnd;
+    private ?DateTimeImmutable $expectedEnd;
 
-    #[ORM\Column(type: Types::DATETIME_MUTABLE, nullable: true)]
-    private ?DateTime $end;
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
+    private ?DateTimeImmutable $end;
 
     #[ORM\Column(type: Types::STRING, nullable: true)]
     #[Assert\NotBlank(allowNull: true)]
@@ -67,29 +68,29 @@ class Checkout {
         return $this;
     }
 
-    public function getStart(): DateTime {
+    public function getStart(): DateTimeImmutable {
         return $this->start;
     }
 
-    public function setStart(DateTime $start): Checkout {
+    public function setStart(DateTimeImmutable $start): Checkout {
         $this->start = $start;
         return $this;
     }
 
-    public function getExpectedEnd(): DateTime {
+    public function getExpectedEnd(): DateTimeImmutable {
         return $this->expectedEnd;
     }
 
-    public function setExpectedEnd(DateTime $expectedEnd): Checkout {
+    public function setExpectedEnd(DateTimeImmutable $expectedEnd): Checkout {
         $this->expectedEnd = $expectedEnd;
         return $this;
     }
 
-    public function getEnd(): ?DateTime {
+    public function getEnd(): ?DateTimeImmutable {
         return $this->end;
     }
 
-    public function setEnd(?DateTime $end): Checkout {
+    public function setEnd(?DateTimeImmutable $end): Checkout {
         $this->end = $end;
         return $this;
     }

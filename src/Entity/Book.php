@@ -4,10 +4,12 @@ namespace App\Entity;
 
 use App\Book\Shelfmark\Generator;
 use DateTime;
+use DateTimeImmutable;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use SortDirection;
 use Stringable;
 use Symfony\Component\HttpFoundation\File\File;
 use Symfony\Component\Uid\Uuid;
@@ -87,12 +89,12 @@ class Book implements Stringable {
     #[ORM\Column(type: Types::BOOLEAN)]
     private bool $isListed = true;
 
-    #[ORM\Column(type: Types::DATE_MUTABLE)]
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
     #[Assert\NotNull]
-    private ?DateTime $receiptDate = null;
+    private ?DateTimeImmutable $receiptDate = null;
 
-    #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
-    private ?DateTime $lastInventoryDate = null;
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
+    private ?DateTimeImmutable $lastInventoryDate = null;
 
     #[ORM\Column(type: Types::FLOAT, nullable: true)]
     #[Assert\GreaterThanOrEqual(0)]
@@ -102,7 +104,7 @@ class Book implements Stringable {
      * @var Collection<Checkout>
      */
     #[ORM\OneToMany(targetEntity: Checkout::class, mappedBy: 'book')]
-    #[ORM\OrderBy(['id' => 'DESC'])]
+    #[ORM\OrderBy(['id' => SortDirection::Descending])]
     private Collection $checkouts;
 
     use TimestampableOnCreateTrait;
@@ -229,7 +231,7 @@ class Book implements Stringable {
         $this->cover = $cover;
 
         if(null !== $cover) {
-            $this->updatedAt = new DateTime();
+            $this->updatedAt = new DateTimeImmutable();
         }
 
         return $this;
@@ -298,20 +300,20 @@ class Book implements Stringable {
         return $this;
     }
 
-    public function getReceiptDate(): ?DateTime {
+    public function getReceiptDate(): ?DateTimeImmutable {
         return $this->receiptDate;
     }
 
-    public function setReceiptDate(?DateTime $receiptDate): Book {
+    public function setReceiptDate(?DateTimeImmutable $receiptDate): Book {
         $this->receiptDate = $receiptDate;
         return $this;
     }
 
-    public function getLastInventoryDate(): ?DateTime {
+    public function getLastInventoryDate(): ?DateTimeImmutable {
         return $this->lastInventoryDate;
     }
 
-    public function setLastInventoryDate(?DateTime $lastInventoryDate): Book {
+    public function setLastInventoryDate(?DateTimeImmutable $lastInventoryDate): Book {
         $this->lastInventoryDate = $lastInventoryDate;
         return $this;
     }

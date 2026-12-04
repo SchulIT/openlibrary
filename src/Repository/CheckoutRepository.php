@@ -4,7 +4,7 @@ namespace App\Repository;
 
 use App\Entity\Borrower;
 use App\Entity\Checkout;
-use DateTime;
+use DateTimeImmutable;
 use Doctrine\ORM\EntityManagerInterface;
 use Override;
 use Symfony\Component\Clock\ClockInterface;
@@ -67,7 +67,7 @@ class CheckoutRepository extends AbstractRepository implements CheckoutRepositor
     }
 
     #[Override]
-    public function find(PaginationQuery $paginationQuery, ?DateTime $start = null, ?DateTime $end = null, bool $onlyActive = false, bool $onlyOverdue = false, ?string $query = null): PaginatedResult {
+    public function find(PaginationQuery $paginationQuery, ?DateTimeImmutable $start = null, ?DateTimeImmutable $end = null, bool $onlyActive = false, bool $onlyOverdue = false, ?string $query = null): PaginatedResult {
         $qb = $this->em->createQueryBuilder()
             ->select(['c', 'b'])
             ->from(Checkout::class, 'c')
@@ -112,7 +112,7 @@ class CheckoutRepository extends AbstractRepository implements CheckoutRepositor
     }
 
     #[Override]
-    public function countOverdue(DateTime $today): int {
+    public function countOverdue(DateTimeImmutable $today): int {
         return $this->em->createQueryBuilder()
             ->select('COUNT(c.id)')
             ->from(Checkout::class, 'c')

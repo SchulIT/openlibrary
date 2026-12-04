@@ -2,26 +2,26 @@
 
 namespace App\Entity;
 
-use DateTime;
+use DateTimeImmutable;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Mapping\Annotation as Gedmo;
 
 trait TimestampableOnUpdateTrait {
 
-    #[ORM\Column(type: Types::DATETIME_MUTABLE, nullable: true)]
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
     #[Gedmo\Timestampable(on: 'update')]
-    private ?DateTime $updatedAt = null;
+    private ?DateTimeImmutable $updatedAt = null;
 
     #[ORM\Column(type: Types::STRING, nullable: true)]
     #[Gedmo\Blameable(on: 'update')]
     private ?string $updatedBy = null;
 
-    public function getUpdatedAt(): ?DateTime {
+    public function getUpdatedAt(): ?DateTimeImmutable {
         return $this->updatedAt;
     }
 
-    public function setUpdatedAt(?DateTime $updatedAt): Book {
+    public function setUpdatedAt(?DateTimeImmutable $updatedAt): Book {
         $this->updatedAt = $updatedAt;
         return $this;
     }

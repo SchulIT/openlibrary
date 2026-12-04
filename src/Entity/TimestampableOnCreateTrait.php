@@ -2,25 +2,25 @@
 
 namespace App\Entity;
 
-use DateTime;
+use DateTimeImmutable;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Mapping\Annotation as Gedmo;
 
 trait TimestampableOnCreateTrait {
-    #[ORM\Column(type: Types::DATETIME_MUTABLE)]
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
     #[Gedmo\Timestampable(on: 'create')]
-    private DateTime $createdAt;
+    private DateTimeImmutable $createdAt;
 
     #[ORM\Column(type: Types::STRING)]
     #[Gedmo\Blameable(on: 'create')]
     private string $createdBy;
 
-    public function getCreatedAt(): DateTime {
+    public function getCreatedAt(): DateTimeImmutable {
         return $this->createdAt;
     }
 
-    public function setCreatedAt(DateTime $createdAt): self {
+    public function setCreatedAt(DateTimeImmutable $createdAt): self {
         $this->createdAt = $createdAt;
         return $this;
     }
