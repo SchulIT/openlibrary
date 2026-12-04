@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Security\ImportUser;
+namespace App\Security;
 
 use Override;
 use Symfony\Component\Security\Core\User\UserInterface;
