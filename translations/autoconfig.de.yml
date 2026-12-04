@@ -3,9 +3,11 @@ roles:
     ROLE_ADMIN: Administrator
     ROLE_LENDER: Ausleiher
     ROLE_BOOKS_ADMIN: Bücher-Verwalter
+    ROLE_CATEGORIES_ADMIN: Kategorien-Verwalter
+    ROLE_USER: Benutzer ohne Rechte
 
 role_attribute:
-    display_name: Bücherei-Rollen
+    display_name: Schülerbüchereien-Rollen
     description: Rollen in der Bücherei-Software
 
 description: Zentrale Verwaltung der Schülerbücherei.
