@@ -5,6 +5,7 @@ namespace App\Repository;
 use App\Entity\Borrower;
 use App\Entity\BorrowerType;
 use Override;
+use SortDirection;
 
 class BorrowerRepository extends AbstractTransactionalRepository implements BorrowerRepositoryInterface {
 
@@ -29,8 +30,8 @@ class BorrowerRepository extends AbstractTransactionalRepository implements Borr
             ->from(Borrower::class, 'p')
             ->where('p.type IN (:types)')
             ->setParameter('types', $types)
-            ->orderBy('p.lastname', 'asc')
-            ->addOrderBy('p.firstname', 'asc');
+            ->orderBy('p.lastname', SortDirection::Ascending)
+            ->addOrderBy('p.firstname', SortDirection::Ascending);
 
         if($grade !== null) {
             $qb->andWhere('p.grade = :grade')->setParameter('grade', $grade);
@@ -81,8 +82,8 @@ class BorrowerRepository extends AbstractTransactionalRepository implements Borr
             ->where('b.type = :type')
             ->andWhere('b.barcodeId IS NOT NULL')
             ->setParameter('type', $type)
-            ->orderBy('b.lastname', 'asc')
-            ->addOrderBy('b.firstname', 'asc')
+            ->orderBy('b.lastname', SortDirection::Ascending)
+            ->addOrderBy('b.firstname', SortDirection::Ascending)
             ->getQuery()
             ->getResult();
     }
@@ -114,7 +115,7 @@ class BorrowerRepository extends AbstractTransactionalRepository implements Borr
             ->select('DISTINCT b.grade')
             ->from(Borrower::class, 'b')
             ->where('b.grade IS NOT NULL')
-            ->orderBy('b.grade', 'asc')
+            ->orderBy('b.grade', SortDirection::Ascending)
             ->getQuery()
             ->getSingleColumnResult();
     }

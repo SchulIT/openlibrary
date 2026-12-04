@@ -3,6 +3,7 @@
 namespace App\Repository;
 
 use App\Entity\LabelTemplate;
+use SortDirection;
 
 class LabelRepository extends AbstractRepository implements LabelRepositoryInterface {
 
@@ -16,7 +17,7 @@ class LabelRepository extends AbstractRepository implements LabelRepositoryInter
         $qb = $this->em->createQueryBuilder()
             ->select('l')
             ->from(LabelTemplate::class, 'l')
-            ->orderBy('l.name', 'asc');
+            ->orderBy('l.name', SortDirection::Ascending);
 
         return PaginatedResult::fromQueryBuilder($qb, $paginationQuery);
     }

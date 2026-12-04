@@ -9,6 +9,7 @@ use Doctrine\ORM\EntityRepository;
 use Doctrine\ORM\QueryBuilder;
 use Override;
 use SchulIT\CommonBundle\Form\ConfirmType;
+use SortDirection;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
@@ -39,7 +40,7 @@ class RemoveCategoryType extends ConfirmType {
                     return $er->createQueryBuilder('c')
                         ->where('c.id != :id')
                         ->setParameter('id', $options['category']->getId())
-                        ->orderBy('c.name', 'ASC');
+                        ->orderBy('c.name', SortDirection::Ascending);
                 },
             ]);
     }

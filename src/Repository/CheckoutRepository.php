@@ -7,6 +7,7 @@ use App\Entity\Checkout;
 use DateTimeImmutable;
 use Doctrine\ORM\EntityManagerInterface;
 use Override;
+use SortDirection;
 use Symfony\Component\Clock\ClockInterface;
 
 class CheckoutRepository extends AbstractRepository implements CheckoutRepositoryInterface {
@@ -73,7 +74,7 @@ class CheckoutRepository extends AbstractRepository implements CheckoutRepositor
             ->from(Checkout::class, 'c')
             ->leftJoin('c.borrower', 'b')
             ->leftJoin('c.book', 'bo')
-            ->orderBy('c.expectedEnd', 'DESC');
+            ->orderBy('c.expectedEnd', SortDirection::Descending);
 
         if($start !== null) {
             $qb->andWhere('c.start >= :start')

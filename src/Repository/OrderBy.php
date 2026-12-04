@@ -4,20 +4,20 @@ namespace App\Repository;
 
 namespace App\Repository;
 
-class OrderBy {
+use SortDirection;
 
-    public const array AllowedOrderDirections = [ 'asc', 'desc' ];
-    public const string DefaultOrderDirection = 'asc';
+class OrderBy {
+    public const SortDirection DefaultOrderDirection = SortDirection::Ascending;
 
     /**
      * @param array $allowedColumnNames
      * @param string|null $columnName
-     * @param string $order
+     * @param SortDirection $order
      */
     public function __construct(
         public readonly array $allowedColumnNames,
         public string|null $columnName,
-        public string $order = self::DefaultOrderDirection
+        public SortDirection $order = self::DefaultOrderDirection
     ) { }
 
 

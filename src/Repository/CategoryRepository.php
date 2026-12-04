@@ -5,6 +5,7 @@ namespace App\Repository;
 use App\Entity\Book;
 use App\Entity\Category;
 use Override;
+use SortDirection;
 
 class CategoryRepository extends AbstractRepository implements CategoryRepositoryInterface {
 
@@ -35,7 +36,7 @@ class CategoryRepository extends AbstractRepository implements CategoryRepositor
         $qb = $this->em->createQueryBuilder()
             ->select('c')
             ->from(Category::class, 'c')
-            ->orderBy('c.name', 'ASC');
+            ->orderBy('c.name', SortDirection::Ascending);
 
         if(!empty($query)) {
             $qb->andWhere('c.name LIKE :query')
