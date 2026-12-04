@@ -8,6 +8,7 @@ use App\Entity\Checkout;
 use App\Repository\BookRepositoryInterface;
 use App\Repository\CheckoutRepositoryInterface;
 use DateTime;
+use DateTimeImmutable;
 
 readonly class CheckoutManager {
 
@@ -46,7 +47,7 @@ readonly class CheckoutManager {
         $newCheckout = (new Checkout())
             ->setBook($checkoutRequest->book)
             ->setBorrower($checkoutRequest->borrower)
-            ->setStart(new DateTime())
+            ->setStart(new DateTimeImmutable())
             ->setExpectedEnd($checkoutRequest->expectedEnd);
 
         $this->repository->persist($newCheckout);

@@ -16,7 +16,7 @@ class BulkReturnType extends AbstractType {
                 'choice_label' => fn(Book $book): string => sprintf('[%s] %s', $book->getBarcodeId(), $book->getTitle()),
                 'multiple' => true,
                 'attr' => [
-                    'data-choice' => 'true'
+                    'data-select' => 'tom-select'
                 ]
             ]);
     }

@@ -1,27 +1,11 @@
-import Choices from "choices.js";
+import TomSelect from "tom-select";
 import { Modal, Tooltip, Popover } from "bootstrap";
 
 document.addEventListener('DOMContentLoaded', function() {
-    let initializeChoice = function(el) {
-        let removeItemButton = false;
-
-        if(el.getAttribute('multiple') !== null) {
-            removeItemButton = true;
-        }
-
-        let config = {
-            itemSelectText: '',
-            shouldSort: false,
-            shouldSortItems: false,
-            removeItemButton: removeItemButton,
-            placeholder: true
-        };
-
-        el.choices = new Choices(el, config);
-    };
-
-    document.querySelectorAll('select[data-choice=true]').forEach(function(el) {
-        initializeChoice(el);
+    document.querySelectorAll('select[data-select=tom-select]').forEach(function(el) {
+        new TomSelect(el, {
+            clearAfterSelect: true
+        });
     });
 
     document.querySelectorAll('[title]').forEach(function(el) {

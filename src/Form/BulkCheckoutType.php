@@ -15,9 +15,9 @@ class BulkCheckoutType extends AbstractType {
             ->add('borrower', EntityType::class, [
                 'class' => Borrower::class,
                 'label' => 'checkouts.borrower',
-                'choice_label' => fn(Borrower $borrower): string => sprintf('[%s] %s', $borrower->getBarcodeId(), $borrower),
+                'choice_label' => fn(Borrower $borrower): string => sprintf('%s %s', $borrower->getBarcodeId(), $borrower),
                 'attr' => [
-                    'data-choice' => 'true'
+                    'data-select' => 'tom-select'
                 ]
             ])
             ->add('expectedEnd', DateType::class, [
@@ -30,7 +30,7 @@ class BulkCheckoutType extends AbstractType {
                 'choice_label' => fn(Book $book): string => sprintf('[%s] %s', $book->getBarcodeId(), $book->getTitle()),
                 'multiple' => true,
                 'attr' => [
-                    'data-choice' => 'true'
+                    'data-select' => 'tom-select'
                 ]
             ]);
     }

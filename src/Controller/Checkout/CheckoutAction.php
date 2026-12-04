@@ -7,7 +7,6 @@ use App\Checkout\CheckoutManager;
 use App\Form\BulkCheckoutType;
 use App\Security\Voter\CheckoutVoter;
 use App\Settings\CheckoutSettings;
-use DateTime;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Clock\ClockInterface;
 use Symfony\Component\HttpFoundation\Request;
@@ -27,7 +26,7 @@ class CheckoutAction extends AbstractController {
         $this->denyAccessUnlessGranted(CheckoutVoter::CHECKOUT_ANY);
 
         $bulkCheckoutRequest = new BulkCheckoutRequest();
-        $bulkCheckoutRequest->expectedEnd = DateTime::createFromImmutable($clock->now()->modify(sprintf('+%d days', $checkoutSettings->defaultCheckoutDurationInDays)));
+        $bulkCheckoutRequest->expectedEnd = $clock->now()->modify(sprintf('+%d days', $checkoutSettings->defaultCheckoutDurationInDays));
 
         $form = $this->createForm(BulkCheckoutType::class, $bulkCheckoutRequest);
         $form->handleRequest($request);
@@ -40,7 +39,7 @@ class CheckoutAction extends AbstractController {
                     'uuid' => $bulkCheckoutRequest->borrower->getUuid()
                 ]);
             } catch (Throwable $e) {
-
+                dump($e);
             }
         }
 

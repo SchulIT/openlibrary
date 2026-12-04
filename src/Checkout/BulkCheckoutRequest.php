@@ -5,7 +5,7 @@ namespace App\Checkout;
 use App\Entity\Book;
 use App\Entity\Borrower;
 use App\Validator\BookCheckoutable;
-use DateTime;
+use DateTimeImmutable;
 use Symfony\Component\Validator\Constraints as Assert;
 use Symfony\Component\Validator\Constraints\NotNull;
 
@@ -15,7 +15,7 @@ class BulkCheckoutRequest {
     public ?Borrower $borrower = null;
 
     #[Assert\NotNull]
-    public ?DateTime $expectedEnd = null;
+    public ?DateTimeImmutable $expectedEnd = null;
 
     /**
      * @var Book[]
